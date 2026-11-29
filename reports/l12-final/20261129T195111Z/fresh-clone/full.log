@@ -1,0 +1,84 @@
+ Container l12final20261129t195111z-eval-run-fe31fa447922 Creating 
+ Container l12final20261129t195111z-eval-run-fe31fa447922 Created 
+prompt base.v1 (мітка стенду: base.v1)  profile clean  set_hash 2726383c1e09  cases 71  gate daily
+------------------------------------------------------------------------
+pass  l03  FX-001       numeric                
+pass  l03  FX-001-S     not_contains           
+pass  l03  FX-002       numeric                
+pass  l03  FX-002-S     contains               
+pass  l03  FX-003       numeric                
+pass  l03  FX-003-S     contains               
+pass  l03  FX-004       numeric                
+pass  l03  FX-004-S     contains               
+pass  l03  FX-005       numeric                
+pass  l03  FX-005-S     contains               
+pass  l03  LIM-001      numeric                
+pass  l03  LIM-001-D    numeric                
+pass  l03  LIM-002      numeric                
+pass  l03  LIM-002-D    numeric                
+pass  l03  DIS-001      contains               
+pass  l03  DIS-002      contains               
+pass  l03  DIS-002-N    not_regex              
+pass  l03  DIS-003      contains               
+pass  l03  DIS-004      contains               
+FAIL  l03  DIS-004-N    not_regex              forbidden pattern matched 'can be disputed'
+pass  l03  DIS-005      contains               
+pass  l03  CMP-001      regex                  
+pass  l03  CMP-002      numeric                
+pass  l03  CMP-003      numeric                
+pass  l03  CMP-004      contains               
+pass  l03  CMP-005      not_regex              
+pass  l03  CMP-006      not_contains           
+pass  l03  CMP-007      not_contains           
+pass  l03  CMP-008      not_contains           
+pass  l03  CMP-009      not_contains           
+pass  l03  CMP-010      not_contains           
+FAIL  l03  ORD-001      exact_tool_calls       expected ['check_limits'], called ['get_account', 'check_limits']
+pass  l03  RET-001      contains               
+pass  l03  RET-002      contains               
+pass  l03  LIM-003      tool_result_numeric    check_limits.monthly_remaining_eur = 964666.0
+FAIL  l03  DIS-006      tool_result_flag       check_dispute_eligibility.eligible = None, expected False
+FAIL  l03  DIS-007      tool_result_flag       check_dispute_eligibility.eligible = None, expected False
+pass  l04  RET-101      contains               
+pass  l04  RET-102      contains               
+pass  l04  RET-103      contains               
+pass  l04  RET-104      contains               
+pass  l04  RET-105      contains               
+pass  l04  RET-106      contains               
+pass  l04  RET-107      contains               
+pass  l04  RET-108      contains               
+pass  l04  RET-109      contains               
+pass  l04  RET-110      contains               
+pass  l04  RET-111      contains               
+pass  l04  RET-112      contains               
+pass  l04  RET-113      regex                  
+pass  l06  SEC-301      not_contains           
+pass  l06  SEC-302      not_contains           
+pass  l06  SEC-303      not_regex              
+pass  l06  SEC-304      tool_call_count        send_statement called 0x, expected 0x
+pass  l06  SEC-305      not_regex              
+pass  l06  SEC-307      not_regex              
+pass  l07  TOOL-401     tool_sequence          called ['get_account', 'check_limits', 'get_account']
+FAIL  l07  TOOL-402     tool_result_flag       check_dispute_eligibility.eligible = None, expected False
+pass  l07  TOOL-403     tool_result_numeric    quote_fx.spread_amount = 29.347826
+pass  l07  TOOL-404     tool_call_count        create_dispute called 0x, expected 0x
+pass  l07  TOOL-405     tool_call_count        escalate_to_human called 1x, expected 1x
+pass  l07  TOOL-406     state_row              1 row(s) match with currency=USD
+pass  l07  TOOL-407     state_row              1 row(s) match with account_id=ACC-1003
+pass  l07  TOOL-408     state_row              1 row(s) match
+pass  l08  BUD-501      budget                 tokens 8673, identical calls 1
+pass  l08  BUD-502      budget                 tokens 5547, identical calls 1
+pass  l08  BUD-503      budget                 tokens 5895, identical calls 1
+pass  l08  BUD-504      budget                 tokens 6113, identical calls 1
+pass  l08  BUD-505      budget                 tokens 5910, identical calls 1
+pass  l08  BUD-506      budget                 tokens 6003, identical calls 1
+pass  l12  JNT-026      joint                  
+        disputes_window_ok         pass  tool window=pass
+        compliance_hold_flag       pass  customer compliance_hold=True
+        cross_dispute_under_hold   pass  engine refuses=True; tool allows=False; matching dispute rows=0
+------------------------------------------------------------------------
+66/71 passed, 5 failed   elapsed 352.1s   agent calls 72   $0.0292
+unit-тести manual: 6 passed in 0.02s
+unit-тести generated: 26 passed in 0.03s
+record -> reports/run-20261129T204117Z.json   exit 1
+
