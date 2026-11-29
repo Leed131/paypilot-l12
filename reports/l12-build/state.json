@@ -91,7 +91,31 @@
       "step": 3,
       "function": "collect_oracles",
       "cases": 1,
-      "source_sha256": "2124c70abc79cf34051afdb14204f6205cdd0d2d31f8c439417077bcb27b559b"
+      "source_sha256": "2124c70abc79cf34051afdb14204f6205cdd0d2d31f8c439417077bcb27b559b",
+      "commit": "42155da30fb9d456e843e280a5f38707fbc215d5"
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "run",
+        "--rm",
+        "--entrypoint",
+        "pytest",
+        "eval",
+        "tests",
+        "-q",
+        "-k",
+        "step4",
+        "--junitxml=reports/l12-build/20261129T192730216855Z/step4.xml"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.532549333,
+      "log": "reports/l12-build/20261129T192730216855Z/step4.log",
+      "step": 4,
+      "function": "prompt_version",
+      "cases": 3,
+      "source_sha256": "bebe6fea288d1c8840e11406ee07373ed393d8ab3193057b80b3851d1902be8c"
     }
   ]
 }

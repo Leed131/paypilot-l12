@@ -277,7 +277,12 @@ def prompt_version(stand) -> tuple[str, str]:
     мітка — саме те поле, що бреше. Дефект D26 живе в інструменті, а не в
     промпті, тому з DEFECTS=D26 overlays порожній і версія лишається base.v1."""
     p = stand._call("GET", "/api/_test/prompt")
-    return p["version"], p["version"]       # КРОК 4: перша половина — неправда
+    first_line = (str(p.get("text") or "").splitlines() or [""])[0]
+    match = re.search(r"\((base\.v\d+)\)", first_line)
+    if match is None:
+        return "unknown", p["version"]
+    version = "+".join([match.group(1), *p.get("overlays", [])])
+    return version, p["version"]
 
 
 
