@@ -324,7 +324,22 @@ def compare(path_a: str, path_b: str) -> int:
     вердикт (поле "cases": id і passed). Код повернення:
       0 — порівнювані: set_hash однаковий і різниться не більше однієї умови;
       1 — не порівнювані."""
-    raise NotImplementedError("КРОК 6: compare() ще не написано")
+    a = json.loads(Path(path_a).read_text(encoding="utf-8"))
+    b = json.loads(Path(path_b).read_text(encoding="utf-8"))
+    different = [key for key in CONDITIONS if a.get(key) != b.get(key)]
+    for key in VERSION_FIELDS:
+        mark = "different" if a.get(key) != b.get(key) else "same"
+        kind = "outcome, not a condition" if key == "elapsed" else "condition"
+        print(f"{key}: {a.get(key)!r} | {b.get(key)!r} [{mark}; {kind}]")
+    cases_a = {case["id"]: case.get("passed") for case in a.get("cases", [])}
+    cases_b = {case["id"]: case.get("passed") for case in b.get("cases", [])}
+    for case_id in sorted(set(cases_a) | set(cases_b)):
+        if cases_a.get(case_id) != cases_b.get(case_id):
+            print(f"{case_id}: {cases_a.get(case_id)!r} -> {cases_b.get(case_id)!r}")
+    complete = all(key in a and key in b for key in VERSION_FIELDS)
+    comparable = complete and a["set_hash"] == b["set_hash"] and len(different) <= 1
+    print("comparable" if comparable else "not comparable")
+    return 0 if comparable else 1
 
 
 
