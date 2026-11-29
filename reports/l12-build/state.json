@@ -1,0 +1,49 @@
+{
+  "status": "building_components",
+  "started_at": "2026-11-29T19:27:30.217310+00:00",
+  "source_commit": "5db4dd0e99a77c3d9ef24f1d6a458cc58ae02293",
+  "official_commit": "5db4dd0e99a77c3d9ef24f1d6a458cc58ae02293",
+  "directory": "reports/l12-build/20261129T192730216855Z",
+  "mounts": {
+    "/course/app": "/Users/mois/Downloads/4 AI Quality Engineering/paypilot-stand-l08/app",
+    "/course/l11": "/Users/mois/Downloads/paypilot-dz10"
+  },
+  "stand": {
+    "path": "/Users/mois/Downloads/4 AI Quality Engineering/paypilot-stand-l08",
+    "provider_choice": "openrouter",
+    "assignment_provider": "anthropic",
+    "choice_disclosed": true,
+    "model_calls": 0,
+    "git_head": "74f1995ca8e8e64e4526e374535c2c4e71a2bde1",
+    "origin": "https://github.com/sergeytkachenko/paypilot-stand-shared.git",
+    "whitelisted_model_configuration": {
+      "LLM_PROVIDER": "openrouter",
+      "LLM_MODEL": "anthropic/claude-haiku-5.5",
+      "ANTHROPIC_MODEL": null,
+      "OPENROUTER_MODEL": null
+    },
+    "d26_static_marker_files": [
+      "app/agent/tools.py",
+      "profiles/defects.yaml",
+      "profiles/profiles.yaml"
+    ],
+    "d26_runtime_support_verified": false,
+    "reference_stand": "74f1995 (assignment reference; not imposed on the existing stand)"
+  },
+  "model_calls": 0,
+  "database_resets": 0,
+  "profile_changes": 0,
+  "prompt_changes": 0,
+  "initial_native_tests": {
+    "failed": 19,
+    "passed": 1,
+    "source": "participant screenshot before implementation"
+  },
+  "forecast": {
+    "truthful_version_fields": 6,
+    "status": "participant initial assessment, not verified",
+    "manual_command_count": null,
+    "manual_execution": "all manual with assistant guidance"
+  },
+  "steps": []
+}
