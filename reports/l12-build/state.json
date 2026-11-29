@@ -1,5 +1,5 @@
 {
-  "status": "building_components",
+  "status": "components_complete",
   "started_at": "2026-11-29T19:27:30.217310+00:00",
   "source_commit": "5db4dd0e99a77c3d9ef24f1d6a458cc58ae02293",
   "official_commit": "5db4dd0e99a77c3d9ef24f1d6a458cc58ae02293",
@@ -163,7 +163,82 @@
       "step": 6,
       "function": "compare",
       "cases": 4,
-      "source_sha256": "a990d89b3ed19831a7801f0dd8775850e23a9e4adeac8b4633d7911f2ae56839"
+      "source_sha256": "a990d89b3ed19831a7801f0dd8775850e23a9e4adeac8b4633d7911f2ae56839",
+      "commit": "9960171ecf3f8a83bef161ccad513e55820ad224"
     }
-  ]
+  ],
+  "all_steps": {
+    "command": [
+      "docker",
+      "compose",
+      "run",
+      "--rm",
+      "--entrypoint",
+      "pytest",
+      "eval",
+      "tests",
+      "-q",
+      "--junitxml=reports/l12-build/20261129T192730216855Z/all-steps.xml"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.5999995409999999,
+    "log": "reports/l12-build/20261129T192730216855Z/all-steps.log",
+    "cases": 20
+  },
+  "dry_run_daily": {
+    "command": [
+      "docker",
+      "compose",
+      "run",
+      "--rm",
+      "-e",
+      "GATE=daily",
+      "eval",
+      "--dry-run"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.8089415420000003,
+    "log": "reports/l12-build/20261129T192730216855Z/dry-run-daily.log"
+  },
+  "dry_run_all": {
+    "command": [
+      "docker",
+      "compose",
+      "run",
+      "--rm",
+      "-e",
+      "GATE=all",
+      "eval",
+      "--dry-run"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.7839728749999999,
+    "log": "reports/l12-build/20261129T192730216855Z/dry-run-all.log"
+  },
+  "hash_experiment": {
+    "status": "passed",
+    "before": "3a5301a5b013",
+    "after_added": "ff6f66fe7ab9",
+    "after_removed": "3a5301a5b013",
+    "after_crlf": "3a5301a5b013",
+    "original_sets_unchanged": true,
+    "model_calls": 0,
+    "plans": {
+      "daily": {
+        "cases": 71,
+        "set_hash": "2726383c1e09",
+        "agent_calls": 72,
+        "judge_calls": 0
+      },
+      "all": {
+        "cases": 90,
+        "set_hash": "e8234ae30482",
+        "agent_calls": 264,
+        "judge_calls": 40
+      }
+    }
+  },
+  "finished_at": "2026-11-29T19:27:36.636018+00:00",
+  "report_sha256": "adbb953e740deae560f5182cb1ec19e7b17f6d1c5d671c91a2aa203a7c28e240",
+  "real_model_runs_performed": false
 }

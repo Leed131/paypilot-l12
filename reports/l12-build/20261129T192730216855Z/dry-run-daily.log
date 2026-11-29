@@ -1,0 +1,14 @@
+ Container l12-eval-run-03b1b4406b0b Creating 
+ Container l12-eval-run-03b1b4406b0b Created 
+SET l03,l04,l05,l06,l07,l08,l12  GATE daily  set_hash 2726383c1e09
+набір  кейсів  daily  release  агент  суддя
+l03        37     37        0     37      0
+l04        13     13        0     13      0
+l05         0      0        0      0      0
+l06         6      6        0      6      0
+l07         8      8        0      9      0
+l08         6      6        0      6      0
+l12         1      1        0      1      0
+разом      71     71        0     72      0
+unit-тести L11: manual — 6, generated — 26
+нічого не викликано

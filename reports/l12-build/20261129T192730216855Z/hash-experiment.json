@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "before": "3a5301a5b013",
+  "after_added": "ff6f66fe7ab9",
+  "after_removed": "3a5301a5b013",
+  "after_crlf": "3a5301a5b013",
+  "original_sets_unchanged": true,
+  "model_calls": 0,
+  "plans": {
+    "daily": {
+      "cases": 71,
+      "set_hash": "2726383c1e09",
+      "agent_calls": 72,
+      "judge_calls": 0
+    },
+    "all": {
+      "cases": 90,
+      "set_hash": "e8234ae30482",
+      "agent_calls": 264,
+      "judge_calls": 40
+    }
+  }
+}
