@@ -1,0 +1,14 @@
+prompt_version: 'base.v1' | 'base.v4' [different; condition]
+set_hash: '3a5301a5b013' | '3a5301a5b013' [same; condition]
+profile: 'clean' | 'clean' [same; condition]
+judge_model: 'not-used' | 'not-used' [same; condition]
+rubric_version: 'rubric.v1' | 'rubric.v1' [same; condition]
+elapsed: 158.1 | 150.1 [different; outcome, not a condition]
+DIS-004-N: True -> False
+comparable
+ Network l12final20261129t195111z_default Creating 
+ Network l12final20261129t195111z_default Creating 
+ Network l12final20261129t195111z_default Created 
+ Network l12final20261129t195111z_default Created 
+ Container l12final20261129t195111z-eval-run-c6dc31e6831d Creating 
+ Container l12final20261129t195111z-eval-run-c6dc31e6831d Created 

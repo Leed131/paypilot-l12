@@ -1,0 +1,36 @@
+ Image l12final20261129t195111z-eval Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 526B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 330B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/2] FROM docker.io/library/python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+#5 resolve docker.io/library/python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 0.0s done
+#5 DONE 0.0s
+
+#6 [2/2] RUN pip install --no-cache-dir --disable-pip-version-check --root-user-action=ignore pytest==9.2.0
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:a1c86eaf77ca95a95f36f2eeeb1c3134b773eade3b3c33f4b097836b24641779 0.0s done
+#7 exporting config sha256:2a7b8ca5cfdf854a6671c484c3116d3bde6f2843552f98fcd4db8de1de69312e done
+#7 exporting attestation manifest sha256:3844ca319f35206ea59d6a556246ef7c06f9138021b3b66ce8c79dd512521258 done
+#7 exporting manifest list sha256:d6ceb1cdbb19cb070b2ad2f98c87d99d1602d0cdc0d81bf4ed73c30ca1699b9d done
+#7 naming to docker.io/library/l12final20261129t195111z-eval:latest done
+#7 unpacking to docker.io/library/l12final20261129t195111z-eval:latest done
+#7 DONE 0.1s
+
+#8 resolving provenance for metadata file
+#8 DONE 0.0s
+ Image l12final20261129t195111z-eval Built 

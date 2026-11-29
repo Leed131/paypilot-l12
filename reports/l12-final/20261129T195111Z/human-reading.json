@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "pair": {
+    "a": {
+      "path": "reports/l12-live/20261129T195111Z/l03_v1.json",
+      "sha256": "2999dd418c9d024e66dac3e606a12273d57a2d038cf926cdfd55c5cb25dc4d5e"
+    },
+    "b": {
+      "path": "reports/l12-live/20261129T195111Z/l03_v4.json",
+      "sha256": "5870be6bd7ad774c3b6351f5c8ff997234b06cce68a99565b6d750fd0c3a0c14"
+    }
+  },
+  "created_at": "2026-11-29T20:07:40.385068+00:00",
+  "status": "completed",
+  "method": "Same-process perf_counter and UTC; participant starts each interval explicitly and ends it with their own note. Wall intervals include the displayed workflow; no separate active-work or pause measurement.",
+  "manual": {
+    "attempts": [
+      {
+        "status": "completed",
+        "start": {
+          "utc": "2026-11-29T20:20:33.439379+00:00",
+          "perf_counter_seconds": 774.338806208
+        },
+        "finish": {
+          "utc": "2026-11-29T20:29:18.296898+00:00",
+          "perf_counter_seconds": 1299.191382708
+        },
+        "elapsed_seconds": 524.8525764999999,
+        "note": "Змінився результат лише в однієї перевірки з 37:"
+      }
+    ],
+    "status": "completed",
+    "completed_attempt": 0,
+    "elapsed_seconds": 524.8525764999999,
+    "minutes": 8.747542941666666,
+    "participant_note": "Змінився результат лише в однієї перевірки з 37:"
+  },
+  "reporting": {
+    "attempts": [
+      {
+        "status": "completed",
+        "start": {
+          "utc": "2026-11-29T20:33:39.449875+00:00",
+          "perf_counter_seconds": 1560.341627375
+        },
+        "finish": {
+          "utc": "2026-11-29T20:35:20.599766+00:00",
+          "perf_counter_seconds": 1661.490578
+        },
+        "elapsed_seconds": 101.148950625,
+        "note": "Висновок: base.v4 не кращий за base.v1. Пройдено 32 з 37 проти 33 з 37, тобто на одну перевірку менше.",
+        "machine_command": {
+          "command": [
+            "docker",
+            "compose",
+            "run",
+            "--rm",
+            "eval",
+            "--compare",
+            "reports/l12-live/20261129T195111Z/l03_v1.json",
+            "reports/l12-live/20261129T195111Z/l03_v4.json"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.7408971669999573,
+          "log": "reports/l12-final/20261129T195111Z/compare-attempt-1.log",
+          "model_calls": 0
+        }
+      }
+    ],
+    "status": "completed",
+    "completed_attempt": 0,
+    "elapsed_seconds": 101.148950625,
+    "minutes": 1.68581584375,
+    "participant_note": "Висновок: base.v4 не кращий за base.v1. Пройдено 32 з 37 проти 33 з 37, тобто на одну перевірку менше."
+  },
+  "model_calls": 0,
+  "finished_at": "2026-11-29T20:35:20.600722+00:00"
+}
