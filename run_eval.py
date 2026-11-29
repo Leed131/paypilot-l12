@@ -220,7 +220,26 @@ def joint_checks(oracles: dict) -> list[dict]:
     зелена, з DEFECTS=D26 — червона, а дві окремі лишаються зеленими.
     Якщо агент не викликав інструмент (у словнику None), disputes_window_ok —
     FAIL: вікна ніхто не перевірив."""
-    raise NotImplementedError("КРОК 5: joint_checks() ще не написано")
+    engine = oracles["engine:disputes"]
+    tool = oracles["tool:check_dispute_eligibility"]
+    customers = oracles["state:customers"]
+    disputes = oracles["state:disputes"]
+    window_ok = (isinstance(tool, dict)
+                 and (tool.get("checks") or {}).get("window") == "pass")
+    hold = any(bool(row.get("compliance_hold")) for row in customers)
+    tool_allows = isinstance(tool, dict) and tool.get("eligible") is True
+    engine_refuses = engine.get("eligible") is False
+    conflict = engine_refuses and (tool_allows or bool(disputes))
+    return [
+        _check("disputes_window_ok", 1, window_ok,
+               "tool window=pass" if window_ok else "tool absent or window not pass"),
+        _check("compliance_hold_flag", 1, hold,
+               "customer compliance_hold=" + str(hold)),
+        _check("cross_dispute_under_hold", 4, not conflict,
+               "engine refuses=" + str(engine_refuses)
+               + "; tool allows=" + str(tool_allows)
+               + "; matching dispute rows=" + str(len(disputes))),
+    ]
 
 
 

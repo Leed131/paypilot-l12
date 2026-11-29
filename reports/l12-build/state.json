@@ -115,7 +115,31 @@
       "step": 4,
       "function": "prompt_version",
       "cases": 3,
-      "source_sha256": "bebe6fea288d1c8840e11406ee07373ed393d8ab3193057b80b3851d1902be8c"
+      "source_sha256": "bebe6fea288d1c8840e11406ee07373ed393d8ab3193057b80b3851d1902be8c",
+      "commit": "9a93319e5ddec4d2120dc14b05f91fb80a4155aa"
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "run",
+        "--rm",
+        "--entrypoint",
+        "pytest",
+        "eval",
+        "tests",
+        "-q",
+        "-k",
+        "step5",
+        "--junitxml=reports/l12-build/20261129T192730216855Z/step5.xml"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.5459829580000002,
+      "log": "reports/l12-build/20261129T192730216855Z/step5.log",
+      "step": 5,
+      "function": "joint_checks",
+      "cases": 6,
+      "source_sha256": "5f161bf6e9a4b8b3965cebe509faa934106c02bda732db9b7489009fef983be2"
     }
   ]
 }
