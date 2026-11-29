@@ -81,7 +81,17 @@ def set_hash(names: list[str], ids: list[str]) -> str:
       - у хеш не потрапляє нічого, крім кейсів: ні час, ні шлях, ні звіт.
     Підказка: _raw_cases(name) повертає кейси файлу як є; ids — id кейсів
     після фільтрів GATE і CASE."""
-    raise NotImplementedError("КРОК 2: set_hash() ще не написано")
+    selected_ids = set(ids)
+    selected = {}
+    for name in names:
+        for case_id, case in _raw_cases(name).items():
+            if case_id in selected_ids:
+                selected[case_id] = case
+    canonical = json.dumps(
+        [selected[case_id] for case_id in sorted(selected)],
+        ensure_ascii=False, sort_keys=True, separators=(",", ":"),
+    )
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:12]
 
 
 

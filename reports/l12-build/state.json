@@ -45,5 +45,29 @@
     "manual_command_count": null,
     "manual_execution": "all manual with assistant guidance"
   },
-  "steps": []
+  "steps": [
+    {
+      "command": [
+        "docker",
+        "compose",
+        "run",
+        "--rm",
+        "--entrypoint",
+        "pytest",
+        "eval",
+        "tests",
+        "-q",
+        "-k",
+        "step2",
+        "--junitxml=reports/l12-build/20261129T192730216855Z/step2.xml"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.7587402920000001,
+      "log": "reports/l12-build/20261129T192730216855Z/step2.log",
+      "step": 2,
+      "function": "set_hash",
+      "cases": 6,
+      "source_sha256": "78ac66a8cc36879d01a03ac580f07e0d95754ad7e77d4180502fbea4fbc99b89"
+    }
+  ]
 }
