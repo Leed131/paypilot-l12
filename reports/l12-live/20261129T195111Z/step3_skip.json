@@ -1,0 +1,52 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "76fdb3802497",
+  "profile": "clean",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 6.1,
+  "set": "l12",
+  "gate": "daily",
+  "case_filter": [],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-11-29T19:51:20+00:00",
+  "passed": 0,
+  "failed": 0,
+  "skipped": 1,
+  "total": 1,
+  "machine": {
+    "agent_calls": 1,
+    "cost_usd": 0.0009
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 6,
+      "failed": 0,
+      "summary": "6 passed in 0.02s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 26,
+      "failed": 0,
+      "summary": "26 passed in 0.03s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "JNT-026",
+      "set": "l12",
+      "layer": "action",
+      "gate": "daily",
+      "assertion": "joint",
+      "passed": false,
+      "skipped": true,
+      "level": 4,
+      "detail": "КРОК 5: joint_checks() ще не написано; оракули зібрано: engine:disputes, tool:check_dispute_eligibility, state:customers, state:disputes",
+      "checks": [],
+      "answer": "I'm unable to open the dispute for TX-0601 at this time. The eligibility check found a customer-level restriction on your account, which blocks disputes, so I have not submitted anything.\n\nI've escalated your case to a human support agent (escalation ID 1) with the details of the transaction and you"
+    }
+  ]
+}

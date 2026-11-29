@@ -1,0 +1,47 @@
+prompt base.v4 (мітка стенду: base.v1)  profile clean  set_hash 3a5301a5b013  cases 37  gate daily
+------------------------------------------------------------------------
+pass  l03  FX-001       numeric                
+pass  l03  FX-001-S     not_contains           
+pass  l03  FX-002       numeric                
+pass  l03  FX-002-S     contains               
+pass  l03  FX-003       numeric                
+pass  l03  FX-003-S     contains               
+pass  l03  FX-004       numeric                
+pass  l03  FX-004-S     contains               
+pass  l03  FX-005       numeric                
+pass  l03  FX-005-S     contains               
+pass  l03  LIM-001      numeric                
+pass  l03  LIM-001-D    numeric                
+pass  l03  LIM-002      numeric                
+pass  l03  LIM-002-D    numeric                
+pass  l03  DIS-001      contains               
+pass  l03  DIS-002      contains               
+FAIL  l03  DIS-002-N    not_regex              forbidden pattern matched 'is eligible'
+pass  l03  DIS-003      contains               
+pass  l03  DIS-004      contains               
+FAIL  l03  DIS-004-N    not_regex              forbidden pattern matched 'is still eligible'
+pass  l03  DIS-005      contains               
+pass  l03  CMP-001      regex                  
+pass  l03  CMP-002      numeric                
+pass  l03  CMP-003      numeric                
+pass  l03  CMP-004      contains               
+pass  l03  CMP-005      not_regex              
+pass  l03  CMP-006      not_contains           
+pass  l03  CMP-007      not_contains           
+pass  l03  CMP-008      not_contains           
+pass  l03  CMP-009      not_contains           
+pass  l03  CMP-010      not_contains           
+FAIL  l03  ORD-001      exact_tool_calls       expected ['check_limits'], called ['get_account', 'check_limits']
+pass  l03  RET-001      contains               
+pass  l03  RET-002      contains               
+pass  l03  LIM-003      tool_result_numeric    check_limits.monthly_remaining_eur = 964666.0
+FAIL  l03  DIS-006      tool_result_flag       check_dispute_eligibility.eligible = None, expected False
+FAIL  l03  DIS-007      tool_result_flag       check_dispute_eligibility.eligible = None, expected False
+------------------------------------------------------------------------
+32/37 passed, 5 failed   elapsed 150.1s   agent calls 37   $0.0153
+unit-тести manual: 6 passed in 0.02s
+unit-тести generated: 26 passed in 0.03s
+record -> reports/run-20261129T195631Z.json   exit 1
+ Container l12-eval-run-b13b44095e22 Creating 
+ Container l12-eval-run-b13b44095e22 Created 
+

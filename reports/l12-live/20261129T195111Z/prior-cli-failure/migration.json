@@ -1,0 +1,10 @@
+{
+  "previous_attempt": "20261129T194552Z",
+  "state_sha256": "a25c455a65c5f88da3d84b7a639a73b02ddf27b631840f18cd6ac26a60fbac72",
+  "log_sha256": "69161916570b371ec8c25ff942c74625e7c53070833e20d5aee1bc52d595d4e7",
+  "reason": "Compose rejected an unsupported run option before starting eval",
+  "no_actual_run_records": true,
+  "original_stand_restored": true,
+  "pointer_archive": "/Users/mois/Downloads/l12-live-workspaces/pointer-history/20261129T194552Z-before-cli-repair.json",
+  "evidence_directory": "/Users/mois/paypilot/l12/reports/l12-live/20261129T194552Z"
+}

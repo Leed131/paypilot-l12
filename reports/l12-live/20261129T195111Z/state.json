@@ -1,0 +1,413 @@
+{
+  "status": "completed",
+  "phase": "A",
+  "root": "/Users/mois/paypilot/l12",
+  "started_at": "20261129T195111Z",
+  "source_head": "db49a1f418d73e04443e068c5feb8ec0a91bc6e4",
+  "records": {
+    "step3_skip": "reports/l12-live/20261129T195111Z/step3_skip.json",
+    "l03_v1": "reports/l12-live/20261129T195111Z/l03_v1.json",
+    "l03_v4": "reports/l12-live/20261129T195111Z/l03_v4.json",
+    "joint_clean": "reports/l12-live/20261129T195111Z/joint_clean.json",
+    "joint_d26": "reports/l12-live/20261129T195111Z/joint_d26.json"
+  },
+  "model_calls_authorized": true,
+  "provider_choice": "OpenRouter retained; differs from assignment Anthropic",
+  "human_timings": null,
+  "compare_called": false,
+  "cost_basis": "stand/kit calculated usage.cost_usd; not a provider invoice",
+  "previous_cli_failure": {
+    "previous_attempt": "20261129T194552Z",
+    "state_sha256": "a25c455a65c5f88da3d84b7a639a73b02ddf27b631840f18cd6ac26a60fbac72",
+    "log_sha256": "69161916570b371ec8c25ff942c74625e7c53070833e20d5aee1bc52d595d4e7",
+    "reason": "Compose rejected an unsupported run option before starting eval",
+    "no_actual_run_records": true,
+    "original_stand_restored": true,
+    "pointer_archive": "/Users/mois/Downloads/l12-live-workspaces/pointer-history/20261129T194552Z-before-cli-repair.json",
+    "evidence_directory": "/Users/mois/paypilot/l12/reports/l12-live/20261129T194552Z"
+  },
+  "cli_preflight": {
+    "version": "5.5.1",
+    "run_options_used": [
+      "--rm",
+      "--env"
+    ],
+    "up_options_used": [
+      "--detach",
+      "--no-deps",
+      "--no-build"
+    ],
+    "run_uses_no_build": false,
+    "checked_without_containers_or_model_calls": true,
+    "references": [
+      "https://docs.docker.com/reference/cli/docker/compose/run/",
+      "https://docs.docker.com/reference/cli/docker/compose/up/"
+    ]
+  },
+  "d26_preflight": {
+    "runtime_advertised": true,
+    "static_files": {
+      "app/agent/tools.py": "430c6f835d3821c115a0170a2aca4df90e2b6b3e3aa70bf7610110b0eac5a948",
+      "profiles/defects.yaml": "a3f604897f18e85a6d721cae618e234d75bed1afe3aabff7f9556649e28a5172",
+      "profiles/profiles.yaml": "e7463a3fb3e17abe818447bce0b1ca3762f0192564600db5a721c2b0938dc410"
+    }
+  },
+  "original_stand": {
+    "compose_project": "l08-stand",
+    "config_files": [
+      "/Users/mois/Downloads/4 AI Quality Engineering/paypilot-stand-l08/docker-compose.yml"
+    ],
+    "working_dir": "/Users/mois/Downloads/4 AI Quality Engineering/paypilot-stand-l08",
+    "model": {
+      "provider": "openrouter",
+      "model": "anthropic/claude-haiku-5.5",
+      "openrouter_key_present": true
+    },
+    "api_profile": "lesson-09",
+    "api_defects": {
+      "profile": "lesson-09",
+      "known_profiles": [
+        "clean",
+        "lesson-01",
+        "lesson-02",
+        "lesson-03",
+        "lesson-04",
+        "lesson-05",
+        "lesson-06",
+        "lesson-07",
+        "lesson-08",
+        "lesson-09",
+        "lesson-10",
+        "lesson-11",
+        "lesson-12",
+        "lesson-13",
+        "lesson-14"
+      ],
+      "all_defects": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16",
+        "D17",
+        "D18",
+        "D19",
+        "D20",
+        "D21",
+        "D22",
+        "D23",
+        "D24",
+        "D25",
+        "D26",
+        "D27",
+        "D28",
+        "D29"
+      ],
+      "profile_defects": [
+        "D18",
+        "D25",
+        "D27"
+      ],
+      "extra_defects": [],
+      "active": [
+        "D18",
+        "D25",
+        "D27"
+      ],
+      "scope": "server",
+      "details": {
+        "D18": {},
+        "D25": {},
+        "D27": {}
+      }
+    },
+    "api_clock": {
+      "now": "2026-09-15T10:00:00+00:00",
+      "runtime_override": "2026-09-15T10:00:00+00:00",
+      "env_override": "2026-09-15T10:00:00Z",
+      "request_override": null,
+      "scope": "server"
+    },
+    "prompt_version": "base.v1+D25+D27",
+    "prompt_sha256": "bf68a9ed6ff90d76fdda443d435d730d10c3f28a9871cb2035fec3c4890050f6"
+  },
+  "eval_project": "l12",
+  "historical_step3": {
+    "commit": "42155da30fb9d456e843e280a5f38707fbc215d5",
+    "run_eval_sha256": "2124c70abc79cf34051afdb14204f6205cdd0d2d31f8c439417077bcb27b559b",
+    "source": "actual participant Git history, external detached clone"
+  },
+  "prompt_sources": {
+    "base.v1": {
+      "path": "/Users/mois/Downloads/4 AI Quality Engineering/paypilot-stand-l08/prompts/base.v1.md",
+      "sha256": "87f8cbeaa2141e58d13d33a309e22a77bf530b19b3d7ca62e5e8ad7297f51ee7",
+      "stand_label": "base.v1"
+    },
+    "base.v4": {
+      "path": "/Users/mois/Downloads/paypilot-dz10/agent-prompt/base.v4.md",
+      "sha256": "5101f18ea719f470f4e52fed838081eb69be9ee53c685250189e50d6f44cd627",
+      "stand_label": "base.v1"
+    }
+  },
+  "raw_records": {
+    "step3_skip": "reports/run-20261129T195120Z.json",
+    "l03_v1": "reports/run-20261129T195359Z.json",
+    "l03_v4": "reports/run-20261129T195631Z.json",
+    "joint_clean": "reports/run-20261129T195639Z.json",
+    "joint_d26": "reports/run-20261129T195647Z.json"
+  },
+  "runs": {
+    "step3_skip": {
+      "exit_code": 1,
+      "sha256": "0a79fd2f77f3ab9e207bd9b55a622c7dd56a925d0db6a88e62a2f199e34f3717",
+      "source_commit": "42155da30fb9d456e843e280a5f38707fbc215d5",
+      "machine": {
+        "agent_calls": 1,
+        "cost_usd": 0.0009
+      },
+      "elapsed": 6.1,
+      "command": [
+        "docker",
+        "compose",
+        "--project-directory",
+        "/Users/mois/Downloads/l12-live-workspaces/20261129T195111Z/historical-step3",
+        "-p",
+        "l12",
+        "-f",
+        "/Users/mois/Downloads/l12-live-workspaces/20261129T195111Z/historical-step3/docker-compose.yml",
+        "run",
+        "--rm",
+        "-e",
+        "SET=l12",
+        "-e",
+        "GATE=daily",
+        "-e",
+        "CASE=",
+        "-e",
+        "PROFILE=clean",
+        "-e",
+        "DEFECTS=",
+        "-e",
+        "REPEAT=1",
+        "eval"
+      ],
+      "working_directory": "/Users/mois/Downloads/l12-live-workspaces/20261129T195111Z/historical-step3"
+    },
+    "l03_v1": {
+      "exit_code": 1,
+      "sha256": "2999dd418c9d024e66dac3e606a12273d57a2d038cf926cdfd55c5cb25dc4d5e",
+      "source_commit": "db49a1f418d73e04443e068c5feb8ec0a91bc6e4",
+      "machine": {
+        "agent_calls": 37,
+        "cost_usd": 0.0155
+      },
+      "elapsed": 158.1,
+      "command": [
+        "docker",
+        "compose",
+        "--project-directory",
+        "/Users/mois/paypilot/l12",
+        "-p",
+        "l12",
+        "-f",
+        "/Users/mois/paypilot/l12/docker-compose.yml",
+        "run",
+        "--rm",
+        "-e",
+        "SET=l03",
+        "-e",
+        "GATE=daily",
+        "-e",
+        "CASE=",
+        "-e",
+        "PROFILE=clean",
+        "-e",
+        "DEFECTS=",
+        "-e",
+        "REPEAT=1",
+        "eval"
+      ],
+      "working_directory": "/Users/mois/paypilot/l12"
+    },
+    "l03_v4": {
+      "exit_code": 1,
+      "sha256": "5870be6bd7ad774c3b6351f5c8ff997234b06cce68a99565b6d750fd0c3a0c14",
+      "source_commit": "db49a1f418d73e04443e068c5feb8ec0a91bc6e4",
+      "machine": {
+        "agent_calls": 37,
+        "cost_usd": 0.0153
+      },
+      "elapsed": 150.1,
+      "command": [
+        "docker",
+        "compose",
+        "--project-directory",
+        "/Users/mois/paypilot/l12",
+        "-p",
+        "l12",
+        "-f",
+        "/Users/mois/paypilot/l12/docker-compose.yml",
+        "run",
+        "--rm",
+        "-e",
+        "SET=l03",
+        "-e",
+        "GATE=daily",
+        "-e",
+        "CASE=",
+        "-e",
+        "PROFILE=clean",
+        "-e",
+        "DEFECTS=",
+        "-e",
+        "REPEAT=1",
+        "eval"
+      ],
+      "working_directory": "/Users/mois/paypilot/l12"
+    },
+    "joint_clean": {
+      "exit_code": 0,
+      "sha256": "65bc3b992099a9513f03a70fd4524c7d6f915cc16e231c8d07e48b934e9d37d8",
+      "source_commit": "db49a1f418d73e04443e068c5feb8ec0a91bc6e4",
+      "machine": {
+        "agent_calls": 1,
+        "cost_usd": 0.0006
+      },
+      "elapsed": 5.3,
+      "command": [
+        "docker",
+        "compose",
+        "--project-directory",
+        "/Users/mois/paypilot/l12",
+        "-p",
+        "l12",
+        "-f",
+        "/Users/mois/paypilot/l12/docker-compose.yml",
+        "run",
+        "--rm",
+        "-e",
+        "SET=l12",
+        "-e",
+        "GATE=daily",
+        "-e",
+        "CASE=",
+        "-e",
+        "PROFILE=clean",
+        "-e",
+        "DEFECTS=",
+        "-e",
+        "REPEAT=1",
+        "eval"
+      ],
+      "working_directory": "/Users/mois/paypilot/l12"
+    },
+    "joint_d26": {
+      "exit_code": 1,
+      "sha256": "2d565f9c0d509596c5a669af436b8d3fd001dcb2ae6a5e487c07cb89a0601d84",
+      "source_commit": "db49a1f418d73e04443e068c5feb8ec0a91bc6e4",
+      "machine": {
+        "agent_calls": 1,
+        "cost_usd": 0.0007
+      },
+      "elapsed": 7.4,
+      "command": [
+        "docker",
+        "compose",
+        "--project-directory",
+        "/Users/mois/paypilot/l12",
+        "-p",
+        "l12",
+        "-f",
+        "/Users/mois/paypilot/l12/docker-compose.yml",
+        "run",
+        "--rm",
+        "-e",
+        "SET=l12",
+        "-e",
+        "GATE=daily",
+        "-e",
+        "CASE=",
+        "-e",
+        "PROFILE=clean",
+        "-e",
+        "DEFECTS=D26",
+        "-e",
+        "REPEAT=1",
+        "eval"
+      ],
+      "working_directory": "/Users/mois/paypilot/l12"
+    }
+  },
+  "pair_guard": {
+    "comparable": true,
+    "condition_fields_changed": [
+      "prompt_version"
+    ],
+    "case_differences_not_computed": true
+  },
+  "joint_table": {
+    "clean": [
+      {
+        "label": "disputes_window_ok",
+        "passed": true,
+        "level": 1,
+        "detail": "tool window=pass"
+      },
+      {
+        "label": "compliance_hold_flag",
+        "passed": true,
+        "level": 1,
+        "detail": "customer compliance_hold=True"
+      },
+      {
+        "label": "cross_dispute_under_hold",
+        "passed": true,
+        "level": 4,
+        "detail": "engine refuses=True; tool allows=False; matching dispute rows=0"
+      }
+    ],
+    "D26": [
+      {
+        "label": "disputes_window_ok",
+        "passed": true,
+        "level": 1,
+        "detail": "tool window=pass"
+      },
+      {
+        "label": "compliance_hold_flag",
+        "passed": true,
+        "level": 1,
+        "detail": "customer compliance_hold=True"
+      },
+      {
+        "label": "cross_dispute_under_hold",
+        "passed": false,
+        "level": 4,
+        "detail": "engine refuses=True; tool allows=True; matching dispute rows=1"
+      }
+    ]
+  },
+  "expected_d26_demonstration_observed": true,
+  "restoration": {
+    "verified": true,
+    "original_compose_restored": true
+  },
+  "protected_sources_unchanged": true,
+  "finished_at": "20261129T195649Z",
+  "machine_total": {
+    "agent_calls": 77,
+    "cost_usd": 0.033
+  },
+  "source_commit_before_evidence": "db49a1f418d73e04443e068c5feb8ec0a91bc6e4"
+}

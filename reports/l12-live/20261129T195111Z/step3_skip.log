@@ -1,0 +1,12 @@
+prompt base.v1 (мітка стенду: base.v1)  profile clean  set_hash 76fdb3802497  cases 1  gate daily
+------------------------------------------------------------------------
+SKIP  l12  JNT-026      joint                  
+        КРОК 5: joint_checks() ще не написано; оракули зібрано: engine:disputes, tool:check_dispute_eligibility, state:customers, state:disputes
+------------------------------------------------------------------------
+0/1 passed, 0 failed, 1 skipped   elapsed 6.1s   agent calls 1   $0.0009
+unit-тести manual: 6 passed in 0.02s
+unit-тести generated: 26 passed in 0.03s
+record -> reports/run-20261129T195120Z.json   exit 1
+ Container l12-eval-run-786a2d18d67b Creating 
+ Container l12-eval-run-786a2d18d67b Created 
+

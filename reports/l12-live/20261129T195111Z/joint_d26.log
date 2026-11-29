@@ -1,0 +1,14 @@
+prompt base.v1 (мітка стенду: base.v1)  profile clean+D26  set_hash 76fdb3802497  cases 1  gate daily
+------------------------------------------------------------------------
+FAIL  l12  JNT-026      joint                  
+        disputes_window_ok         pass  tool window=pass
+        compliance_hold_flag       pass  customer compliance_hold=True
+        cross_dispute_under_hold   FAIL  engine refuses=True; tool allows=True; matching dispute rows=1
+------------------------------------------------------------------------
+0/1 passed, 1 failed   elapsed 7.4s   agent calls 1   $0.0007
+unit-тести manual: 6 passed in 0.02s
+unit-тести generated: 26 passed in 0.04s
+record -> reports/run-20261129T195647Z.json   exit 1
+ Container l12-eval-run-d2817798d4c9 Creating 
+ Container l12-eval-run-d2817798d4c9 Created 
+
