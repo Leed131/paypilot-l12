@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.041" timestamp="2026-11-29T19:27:31.743746+00:00" hostname="85989ee4f223"><testcase classname="tests.test_steps" name="test_step3_oracles_dict_has_four_sources" time="0.001" /></testsuite></testsuites>

@@ -67,7 +67,31 @@
       "step": 2,
       "function": "set_hash",
       "cases": 6,
-      "source_sha256": "78ac66a8cc36879d01a03ac580f07e0d95754ad7e77d4180502fbea4fbc99b89"
+      "source_sha256": "78ac66a8cc36879d01a03ac580f07e0d95754ad7e77d4180502fbea4fbc99b89",
+      "commit": "24c1d5040fc33fe191a80220424fa9f9d011dcce"
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "run",
+        "--rm",
+        "--entrypoint",
+        "pytest",
+        "eval",
+        "tests",
+        "-q",
+        "-k",
+        "step3",
+        "--junitxml=reports/l12-build/20261129T192730216855Z/step3.xml"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.5742164589999998,
+      "log": "reports/l12-build/20261129T192730216855Z/step3.log",
+      "step": 3,
+      "function": "collect_oracles",
+      "cases": 1,
+      "source_sha256": "2124c70abc79cf34051afdb14204f6205cdd0d2d31f8c439417077bcb27b559b"
     }
   ]
 }
