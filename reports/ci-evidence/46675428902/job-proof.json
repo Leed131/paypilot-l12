@@ -1,0 +1,30 @@
+{
+  "run_id": 46675428902,
+  "url": "https://github.com/Leed131/paypilot-l12/actions/runs/46675428902",
+  "event": "workflow_dispatch",
+  "layer": "release",
+  "head": "8661355efaf1a4992490e4fac01976c3e8505bbc",
+  "jobs": [
+    {
+      "id": 142741846776,
+      "name": "release",
+      "conclusion": "failure"
+    },
+    {
+      "id": 142741849763,
+      "name": "daily",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 142742061444,
+      "name": "deploy",
+      "conclusion": "skipped"
+    }
+  ],
+  "artifact_id": 15503185374,
+  "artifact_name": "release-report",
+  "artifact_sha256": "9c886ff1d08821c62d110d7b8f18e4329fa4572ee5f9d2bd074465998d684a28",
+  "artifact_matches_native_bytes": true,
+  "hosted_model_calls": 0,
+  "interpretation": "Saved actual native red release verified; no new model call; deployment skipped."
+}

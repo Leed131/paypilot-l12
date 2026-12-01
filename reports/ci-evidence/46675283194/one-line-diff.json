@@ -1,0 +1,12 @@
+{
+  "base": "8661355efaf1a4992490e4fac01976c3e8505bbc",
+  "head": "76599a29d5bb98d448c1baf4e46c4c094d4b472b",
+  "files": [
+    {
+      "filename": ".github/workflows/eval-gate.yml",
+      "additions": 1,
+      "deletions": 1,
+      "patch": "@@ -33,7 +33,7 @@ jobs:\n       CASE: \"\"\n       REPEAT: \"\"\n       PROFILE: clean\n-      DEFECTS: \"\"\n+      DEFECTS: \"D19\"\n       EVAL_STAND_URL: http://stand:8000\n       CLOCK_OVERRIDE: \"2026-09-15T10:00:00Z\"\n       LLM_TEMPERATURE: \"\""
+    }
+  ]
+}

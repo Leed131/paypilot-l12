@@ -1,0 +1,46 @@
+{
+  "run_id": 46671703492,
+  "head": "1f8713e7ad0391a007664a42074152d277d2881d",
+  "daily_job_id": 142728389649,
+  "check_context": "daily",
+  "check_source_app_id": 15368,
+  "artifact_id": 15501029460,
+  "artifact_sha256": "450b79e1dd10e66e7d0420cdd01d4e8e653711bb6675334b22932d8be571dcd5",
+  "report_sha256": "570f99a9dd4301e6ea27e743e30cf76df885293af7721f536276e1a0d7266888",
+  "fields": {
+    "prompt_version": {
+      "local": "base.v1",
+      "CI": "base.v1",
+      "same": true
+    },
+    "set_hash": {
+      "local": "bef6e937ed2d",
+      "CI": "bef6e937ed2d",
+      "same": true
+    },
+    "profile": {
+      "local": "clean",
+      "CI": "clean",
+      "same": true
+    },
+    "judge_model": {
+      "local": "not-used",
+      "CI": "not-used",
+      "same": true
+    },
+    "rubric_version": {
+      "local": "rubric.v1",
+      "CI": "rubric.v1",
+      "same": true
+    },
+    "elapsed": {
+      "local": 166.8,
+      "CI": 146.3,
+      "same": false
+    }
+  },
+  "local_passed": 37,
+  "CI_passed": 37,
+  "CI_agent_calls": 37,
+  "CI_cost_usd": 0.0155
+}

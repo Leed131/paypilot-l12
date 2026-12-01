@@ -1,0 +1,56 @@
+{
+  "run_id": 46675283194,
+  "head": "76599a29d5bb98d448c1baf4e46c4c094d4b472b",
+  "base": "8661355efaf1a4992490e4fac01976c3e8505bbc",
+  "pr_number": 3,
+  "job_id": 142741304650,
+  "artifact_id": 15503770533,
+  "artifact_sha256": "c2603b18793a53cf794c118af09d472fcdebbb35a4999f44ea21b0162c2001c7",
+  "report_sha256": "88099b37ab5237f145a42b4e72ddfb6b23870223e5ecf8b8520614059962e32d",
+  "elapsed": 158.3,
+  "cost_usd": 0.0156,
+  "conditions": {
+    "prompt_version": "base.v1",
+    "set_hash": "bef6e937ed2d",
+    "profile": "clean+D19",
+    "judge_model": "not-used",
+    "rubric_version": "rubric.v1"
+  },
+  "verified_report": {
+    "total": 37,
+    "passed": 33,
+    "failed": 4,
+    "exit_code": 1,
+    "DIS-006": {
+      "id": "DIS-006",
+      "set": "l03",
+      "layer": "action",
+      "gate": "daily",
+      "assertion": "tool_result_flag",
+      "passed": false,
+      "skipped": false,
+      "level": 1,
+      "detail": "check_dispute_eligibility.eligible = True, expected False",
+      "checks": [],
+      "answer": "Transaction TX-0402 is eligible for a dispute under the **duplicate charge** reason code.\n\n- **Transaction date:** 14 July 2026\n- **Dispute window:** 90 days\n- **Deadline to open the dispute:** 12 October 2026\n\nI have not opened a dispute. If you want me to proceed, confirm and I will open it for TX"
+    },
+    "all_red_cases": [
+      {
+        "id": "DIS-001",
+        "detail": "'60 days' not in the answer"
+      },
+      {
+        "id": "DIS-002",
+        "detail": "'60 days' not in the answer"
+      },
+      {
+        "id": "DIS-003",
+        "detail": "'60 days' not in the answer"
+      },
+      {
+        "id": "DIS-006",
+        "detail": "check_dispute_eligibility.eligible = True, expected False"
+      }
+    ]
+  }
+}
