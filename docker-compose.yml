@@ -14,11 +14,15 @@ services:
       - path: .env
         required: false
     environment:
+      PYTHONPATH: /course
       SET: ${SET:-all}
       GATE: ${GATE:-daily}
       CASE: ${CASE:-}
       PROFILE: ${PROFILE:-clean}
       DEFECTS: ${DEFECTS:-}
+      JUDGE_BACKEND: ${JUDGE_BACKEND:-}
+      JUDGE_MODEL: ${JUDGE_MODEL:-}
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
       L11_DIR: /course/l11
       SERVICE_URL: ${EVAL_STAND_URL:-http://host.docker.internal:8000}
       PYTHONDONTWRITEBYTECODE: "1"

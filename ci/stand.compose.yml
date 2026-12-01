@@ -3,8 +3,6 @@ services:
   stand:
     build:
       context: ${STAND_DIR:?Set STAND_DIR to the pinned stand checkout}
-    ports:
-      - "8000:8000"
     environment:
       PROFILE: clean
       DEFECTS: ${DEFECTS:-}
