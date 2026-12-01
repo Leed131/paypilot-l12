@@ -1,0 +1,40 @@
+# CI stand only. The pinned app stores its own traces; optional mirrors are disabled.
+services:
+  stand:
+    build:
+      context: ${STAND_DIR:?Set STAND_DIR to the pinned stand checkout}
+    environment:
+      PROFILE: clean
+      DEFECTS: ${DEFECTS:-}
+      CLOCK_OVERRIDE: "2026-09-15T10:00:00Z"
+      LLM_PROVIDER: openrouter
+      LLM_MODEL: anthropic/claude-haiku-5.5
+      LLM_REASONING: ${LLM_REASONING:-}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      MAX_AGENT_STEPS: ${MAX_AGENT_STEPS:-12}
+      SUMMARIZE_AFTER_STEPS: ${SUMMARIZE_AFTER_STEPS:-8}
+      STAND_LOCK_GLOBAL: "0"
+      STAND_KEYS_REQUIRED: "0"
+      STAND_ADMIN_TOKEN: ""
+      OTEL_EXPORTER_OTLP_ENDPOINT: ""
+      LANGFUSE_HOST: ""
+      LANGFUSE_PUBLIC_KEY: ""
+      LANGFUSE_SECRET_KEY: ""
+      TRACE_CAPTURE_CONTENT: "1"
+    volumes:
+      - stand-data:/stand/data
+      - stand-traces:/stand/traces
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import json,urllib.request; h=json.load(urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=5)); assert not h.get('locked') and not h.get('keys_required')"
+      interval: 3s
+      timeout: 7s
+      start_period: 10s
+      retries: 20
+volumes:
+  stand-data:
+  stand-traces:

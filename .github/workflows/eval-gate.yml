@@ -1,0 +1,142 @@
+name: eval-gate
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      layer:
+        description: Layer to inspect
+        required: true
+        type: choice
+        default: daily
+        options: [daily, release]
+  push:
+    branches: [release]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eval-gate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  daily:
+    name: daily
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.layer == 'daily')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SET: l03
+      GATE: daily
+      CASE: ""
+      REPEAT: ""
+      PROFILE: clean
+      DEFECTS: ""
+      EVAL_STAND_URL: http://stand:8000
+      CLOCK_OVERRIDE: "2026-09-15T10:00:00Z"
+      LLM_TEMPERATURE: ""
+      LLM_REASONING: ""
+      MAX_AGENT_STEPS: "12"
+      SUMMARIZE_AFTER_STEPS: "8"
+      COMPOSE_PROJECT_NAME: paypilot-ci-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - name: Checkout the proposed repository revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Checkout pinned stand source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: sergeytkachenko/paypilot-stand-shared
+          ref: 74f1995ca8e8e64e4526e374535c2c4e71a2bde1
+          path: .deps/stand
+          persist-credentials: false
+      - name: Checkout pinned participant L11 tests
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: Leed131/paypilot-dz10
+          ref: f5ef08fa215d369603116328000729d10cebba82
+          path: .deps/l11
+          persist-credentials: false
+      - name: Set source paths and create the artifact directory
+        shell: bash
+        run: |
+          echo "STAND_DIR=$GITHUB_WORKSPACE/.deps/stand" >> "$GITHUB_ENV"
+          echo "L11_DIR=$GITHUB_WORKSPACE/.deps/l11" >> "$GITHUB_ENV"
+          mkdir -p reports/ci
+          test "$(git -C .deps/stand rev-parse HEAD)" = "74f1995ca8e8e64e4526e374535c2c4e71a2bde1"
+          test "$(git -C .deps/l11 rev-parse HEAD)" = "f5ef08fa215d369603116328000729d10cebba82"
+      - name: Build the evaluation image
+        run: docker compose build eval
+      - name: Run offline contour and dataset contracts
+        run: docker compose run --rm -T --entrypoint python eval -m pytest tests -q
+      - name: Smoke and validate the free daily plan
+        shell: bash
+        run: |
+          docker compose run --rm -T eval --dry-run
+          docker compose run --rm -T --entrypoint python eval ci/validate_plan.py
+      - name: Start the pinned stand with the provider secret
+        id: stand
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        shell: bash
+        run: |
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "::error::OPENROUTER_API_KEY is unavailable. The live daily gate cannot run."
+            exit 1
+          fi
+          docker compose -f ci/stand.compose.yml up --detach --build --wait --wait-timeout 120 stand
+      - name: Snapshot raw reports before the paid evaluator invocation
+        run: python ci/record_guard.py before
+      - name: Run the full daily contour
+        id: gate
+        run: docker compose run --rm -T eval
+      - name: Preserve and validate this invocation's fresh report
+        if: always()
+        run: python ci/record_guard.py after
+      - name: Upload the actual daily report even after a red gate
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: eval-report
+          path: reports/ci/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Remove the isolated CI stand and volumes
+        if: always()
+        run: docker compose -f ci/stand.compose.yml down --volumes --remove-orphans
+
+  release:
+    name: release
+    outputs:
+      authorized: ${{ steps.perimeter.outputs.authorized }}
+    if: (github.event_name == 'workflow_dispatch' && inputs.layer == 'release') || (github.event_name == 'push' && github.ref == 'refs/heads/release')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout release evidence
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Require local perimeter evidence and a human release decision
+        id: perimeter
+        run: python ci/release_gate.py
+      - name: Preserve available local release reference evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: release-report
+          path: reports/release/
+          if-no-files-found: warn
+          retention-days: 30
+
+  deploy:
+    name: deploy
+    needs: release
+    if: needs.release.result == 'success' && needs.release.outputs.authorized == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require an explicitly authorized deployment implementation
+        run: python -c "raise SystemExit('No automatic deployment is authorized by the current judge trust decision.')"
