@@ -1,0 +1,15 @@
+{
+  "status": "created_and_verified_in_signed_in_browser",
+  "repository": "Leed131/paypilot-l12",
+  "settings_url": "https://github.com/Leed131/paypilot-l12/settings/branch_protection_rules/87169923",
+  "branch_pattern": "main",
+  "required_status_check": "daily",
+  "source": "GitHub Actions",
+  "require_up_to_date": true,
+  "do_not_allow_bypassing": true,
+  "allow_force_pushes": false,
+  "allow_deletions": false,
+  "evidence": "Browser displayed Branch protection rule created; reopened Edit and observed checked status checks/up-to-date/admin-bypass-disabled and daily bound to GitHub Actions. No sign-in handoff required.",
+  "prior_failed_native_attempt": "20261201T150213Z-c2ec27",
+  "prior_native_HTTP": 422
+}

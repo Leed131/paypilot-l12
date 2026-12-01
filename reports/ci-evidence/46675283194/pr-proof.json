@@ -1,0 +1,26 @@
+{
+  "repository": "Leed131/paypilot-l12",
+  "pr_number": 3,
+  "url": "https://github.com/Leed131/paypilot-l12/pull/3",
+  "base_sha": "8661355efaf1a4992490e4fac01976c3e8505bbc",
+  "head_sha": "76599a29d5bb98d448c1baf4e46c4c094d4b472b",
+  "before_close": {
+    "state": "open",
+    "draft": false,
+    "merged": false,
+    "mergeable_state": "blocked"
+  },
+  "UI_before_close": {
+    "url": "https://github.com/Leed131/paypilot-l12/pull/3?panel=mergeStatus",
+    "mergeEnabled": false,
+    "visibleMergeStatus": "Merge status\nMerge status\nMerge info\nSome checks were not successful\n\n1 failing, 2 skipped checks\n\n1 failing check\nfailing checks\neval-gate / daily (pull_request)Failing after 3m\nRequired\n2 skipped checks\nMerge pull request\nYou can also merge this with the command line. View command line instructions.\nStill in progress?\nConvert to draft\nNot planning to merge?\nClose pull request"
+  },
+  "after_close": {
+    "state": "closed",
+    "merged": false,
+    "closed_at": "2026-12-01T15:13:15Z"
+  },
+  "main_after": "8661355efaf1a4992490e4fac01976c3e8505bbc",
+  "main_protected_after": true,
+  "merge_attempts": 0
+}
