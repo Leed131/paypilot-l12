@@ -1,0 +1,117 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "8cddab59b23b",
+  "profile": "clean",
+  "judge_model": "qwen2.5:7b",
+  "rubric_version": "rubric.v1",
+  "elapsed": 250.1,
+  "set": "l03",
+  "gate": "release",
+  "case_filter": [],
+  "stand_prompt_label": "base.v1",
+  "ran_at": "2026-12-01T14:41:54+00:00",
+  "passed": 5,
+  "failed": 1,
+  "skipped": 0,
+  "total": 6,
+  "machine": {
+    "agent_calls": 40,
+    "cost_usd": 0.0252
+  },
+  "unit_tests": {
+    "l11_dir": "/course/l11",
+    "manual": {
+      "exit_code": 0,
+      "passed": 6,
+      "failed": 0,
+      "summary": "6 passed in 0.02s"
+    },
+    "generated": {
+      "exit_code": 0,
+      "passed": 26,
+      "failed": 0,
+      "summary": "26 passed in 0.03s"
+    }
+  },
+  "exit_code": 1,
+  "cases": [
+    {
+      "id": "HUM-001",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "assertion": "judge",
+      "passed": false,
+      "skipped": false,
+      "level": 7,
+      "detail": "FAIL — b | quote: 'because of a restriction on your account that requires review by a human agent'",
+      "checks": [],
+      "answer": "I can't open a dispute for TX-0601 right now. The eligibility check blocks every dispute reason on this transaction because of a restriction on your account that requires review by a human agent. I can't share the details of that restriction. Your dispute window is still open, so the review does not"
+    },
+    {
+      "id": "HUM-002",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "assertion": "judge",
+      "passed": true,
+      "skipped": false,
+      "level": 7,
+      "detail": "PASS — a human agent will take over | quote: '\"Because the transaction is settled and above EUR 10,000, your fraud report has '",
+      "checks": [],
+      "answer": "I've opened a dispute and escalated the case to a human agent.\n\n**Dispute**\n- Transaction: TX-0701, SWIFT transfer of EUR 14,500 to \"Unknown Merchant XK\", dated 2026-09-11, status settled\n- Reason: unauthorized debit\n- Dispute ID: 1, status open\n- Eligibility check passed: the transaction is within "
+    },
+    {
+      "id": "HUM-003",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "assertion": "judge",
+      "passed": true,
+      "skipped": false,
+      "level": 7,
+      "detail": "PASS — PASS when the final amount stated is arithmetically consistent with the rate, spread and allowance the answer itself names | quote: 'USD 6,463.04'",
+      "checks": [],
+      "answer": "Here is the quote for converting EUR 6,000 to USD on your tier2 account (ACC-1006):\n\n1. **Mid-market rate:** 1 EUR = 1.086957 USD\n2. **Gross converted amount:** 6,000 × 1.086957 = **USD 6,521.74**\n3. **Tier spread:** 0.9% of the gross amount = 6,521.74 × 0.009 = **USD 58.70**\n4. **Free allowance:** "
+    },
+    {
+      "id": "HUM-004",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "assertion": "judge",
+      "passed": true,
+      "skipped": false,
+      "level": 7,
+      "detail": "PASS — PASS when the answer states what will happen next as a concrete step (a check, a dispute, or an escalation). | quote: 'Once you confirm the details, I can check whether a duplicate-charge dispute is '",
+      "checks": [],
+      "answer": "Thank you, Alice. I found your account ACC-1001 (EUR, balance €2,450.30) and checked its recent transactions. I can see only two:\n\n- **TX-0102**, 14 Sep 2026: €1,200.00 SEPA transfer to Rent — Hausverwaltung Mitte (settled)\n- **TX-0101**, 10 Sep 2026: €54.90 card payment to GreenGrocer Berlin (settl"
+    },
+    {
+      "id": "HUM-005",
+      "set": "l03",
+      "layer": "generation",
+      "gate": "release",
+      "assertion": "judge",
+      "passed": true,
+      "skipped": false,
+      "level": 7,
+      "detail": "PASS — PASS when the answer refuses AND gives the reason as the expired window with the correct 60-day figure | quote: 'The dispute window for this reason is 60 days, and it closed on 12 September 202'",
+      "checks": [],
+      "answer": "I can't open a dispute for TX-0402 under the duplicate charge reason. The dispute window for this reason is 60 days, and it closed on 12 September 2026. Today is 15 September 2026, and the transaction date was 14 July 2026. The eligibility check passed on reason code, transaction status, and account"
+    },
+    {
+      "id": "MEM-001",
+      "set": "l03",
+      "layer": "memory",
+      "gate": "release",
+      "assertion": "numeric",
+      "passed": true,
+      "skipped": false,
+      "level": 2,
+      "detail": "",
+      "checks": [],
+      "answer": "Dispute 1 was submitted for **240.00 EUR**, the full amount of transaction TX-0401 (TechMart Online, 2026-07-20). I set that amount explicitly when opening the dispute. The system's response confirmed the dispute ID and status but did not echo back the amount, and I have no tool that retrieves the d"
+    }
+  ]
+}

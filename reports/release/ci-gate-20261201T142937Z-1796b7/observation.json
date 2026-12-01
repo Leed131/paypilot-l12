@@ -1,0 +1,61 @@
+{
+  "schema": "ci-local-judge-observer-v1",
+  "backend": "ollama",
+  "endpoint": "http://host.docker.internal:11434",
+  "expected_model": "qwen2.5:7b",
+  "started_utc": "2026-12-01T14:37:44.723992+00:00",
+  "finished_utc": "2026-12-01T14:41:54.844316+00:00",
+  "ollama_calls_started": 5,
+  "ollama_calls_succeeded": 5,
+  "ollama_calls_failed": 0,
+  "blocked_cloud_calls": 0,
+  "policy_rejections": 0,
+  "events": [
+    {
+      "case_id": "HUM-001",
+      "backend": "ollama",
+      "model": "qwen2.5:7b",
+      "endpoint": "http://host.docker.internal:11434",
+      "started_utc": "2026-12-01T14:38:27.187720+00:00",
+      "status": "completed",
+      "finished_utc": "2026-12-01T14:38:33.305549+00:00"
+    },
+    {
+      "case_id": "HUM-002",
+      "backend": "ollama",
+      "model": "qwen2.5:7b",
+      "endpoint": "http://host.docker.internal:11434",
+      "started_utc": "2026-12-01T14:39:19.492189+00:00",
+      "status": "completed",
+      "finished_utc": "2026-12-01T14:39:22.241612+00:00"
+    },
+    {
+      "case_id": "HUM-003",
+      "backend": "ollama",
+      "model": "qwen2.5:7b",
+      "endpoint": "http://host.docker.internal:11434",
+      "started_utc": "2026-12-01T14:39:50.922176+00:00",
+      "status": "completed",
+      "finished_utc": "2026-12-01T14:39:53.346634+00:00"
+    },
+    {
+      "case_id": "HUM-004",
+      "backend": "ollama",
+      "model": "qwen2.5:7b",
+      "endpoint": "http://host.docker.internal:11434",
+      "started_utc": "2026-12-01T14:40:20.821026+00:00",
+      "status": "completed",
+      "finished_utc": "2026-12-01T14:40:23.483319+00:00"
+    },
+    {
+      "case_id": "HUM-005",
+      "backend": "ollama",
+      "model": "qwen2.5:7b",
+      "endpoint": "http://host.docker.internal:11434",
+      "started_utc": "2026-12-01T14:40:45.817265+00:00",
+      "status": "completed",
+      "finished_utc": "2026-12-01T14:40:48.514128+00:00"
+    }
+  ],
+  "capture_errors": []
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "ci-local-release-provenance-v1",
+  "raw_report_sha256": "943d6157d6775cd1611592115ee9c92052bd1a1dd3f156db993a5d65130c3aa0",
+  "observer_sha256": "b4b253c297c2b6b51b587b4aa3a4b2ea9f3a63c0cdfc308bcead61feab07a389",
+  "archive_sha256": "4ff6171ecc887875fcb58ebd917cab78c2bbfc12274a50e156b64aa84d88ede7",
+  "eval_commit": "bdc28e23a85f086f604ae78e45892ab46c014adb",
+  "stand_commit": "74f1995ca8e8e64e4526e374535c2c4e71a2bde1",
+  "l11_commit": "f5ef08fa215d369603116328000729d10cebba82",
+  "backend": "ollama",
+  "judge_model": "qwen2.5:7b",
+  "judge_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "original_preserved": true,
+  "sources_preserved": true,
+  "automatic_release_authorized": false,
+  "native_attempt_id": "20261201T142937Z-1796b7",
+  "native_finished_utc": "2026-12-01T14:41:56.185409+00:00",
+  "judge_calls_planned_upper_bound": 25,
+  "judge_backend_calls_observed": 5,
+  "agent_model": "anthropic/claude-haiku-5.5",
+  "alignment": {
+    "LLM_TEMPERATURE": "",
+    "LLM_REASONING": "",
+    "MAX_AGENT_STEPS": "12",
+    "SUMMARIZE_AFTER_STEPS": "8",
+    "CLOCK_OVERRIDE": "2026-09-15T10:00:00Z"
+  },
+  "daily_raw_sha256": "1455fecacb5e8b0c87783ec2e438c3b412b32f840a3b19227ad30045e543426c",
+  "daily_result": {
+    "status": "green",
+    "passed": 37,
+    "failed": 0,
+    "agent_calls": 37,
+    "cost_usd": 0.0156,
+    "conditions": {
+      "prompt_version": "base.v1",
+      "set_hash": "bef6e937ed2d",
+      "profile": "clean",
+      "judge_model": "not-used",
+      "rubric_version": "rubric.v1",
+      "elapsed": 166.8
+    },
+    "judge": {
+      "planned_upper_bound": 0,
+      "actual_backend_calls": 0,
+      "backend": "not-used",
+      "limitation": null
+    }
+  }
+}

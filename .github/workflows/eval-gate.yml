@@ -26,7 +26,7 @@ jobs:
     name: daily
     if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.layer == 'daily')
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       SET: l03
       GATE: daily
@@ -34,6 +34,12 @@ jobs:
       REPEAT: ""
       PROFILE: clean
       DEFECTS: ""
+      EVAL_STAND_URL: http://stand:8000
+      CLOCK_OVERRIDE: "2026-09-15T10:00:00Z"
+      LLM_TEMPERATURE: ""
+      LLM_REASONING: ""
+      MAX_AGENT_STEPS: "12"
+      SUMMARIZE_AFTER_STEPS: "8"
       COMPOSE_PROJECT_NAME: paypilot-ci-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - name: Checkout the proposed repository revision
@@ -71,17 +77,41 @@ jobs:
         run: |
           docker compose run --rm -T eval --dry-run
           docker compose run --rm -T --entrypoint python eval ci/validate_plan.py
-      - name: Upload smoke evidence without claiming a live gate
+      - name: Start the pinned stand with the provider secret
+        id: stand
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        shell: bash
+        run: |
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "::error::OPENROUTER_API_KEY is unavailable. The live daily gate cannot run."
+            exit 1
+          fi
+          docker compose -f ci/stand.compose.yml up --detach --build --wait --wait-timeout 120 stand
+      - name: Snapshot raw reports before the paid evaluator invocation
+        run: python ci/record_guard.py before
+      - name: Run the full daily contour
+        id: gate
+        run: docker compose run --rm -T eval
+      - name: Preserve and validate this invocation's fresh report
+        if: always()
+        run: python ci/record_guard.py after
+      - name: Upload the actual daily report even after a red gate
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: ci-smoke
+          name: eval-report
           path: reports/ci/
           if-no-files-found: error
           retention-days: 30
+      - name: Remove the isolated CI stand and volumes
+        if: always()
+        run: docker compose -f ci/stand.compose.yml down --volumes --remove-orphans
 
   release:
     name: release
+    outputs:
+      authorized: ${{ steps.perimeter.outputs.authorized }}
     if: (github.event_name == 'workflow_dispatch' && inputs.layer == 'release') || (github.event_name == 'push' && github.ref == 'refs/heads/release')
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -93,7 +123,20 @@ jobs:
       - name: Require local perimeter evidence and a human release decision
         id: perimeter
         run: python ci/release_gate.py
-      - name: deploy
-        id: deploy
-        if: success() && steps.perimeter.outputs.authorized == 'true'
+      - name: Preserve available local release reference evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: release-report
+          path: reports/release/
+          if-no-files-found: warn
+          retention-days: 30
+
+  deploy:
+    name: deploy
+    needs: release
+    if: needs.release.result == 'success' && needs.release.outputs.authorized == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require an explicitly authorized deployment implementation
         run: python -c "raise SystemExit('No automatic deployment is authorized by the current judge trust decision.')"
