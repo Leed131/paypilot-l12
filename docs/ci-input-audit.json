@@ -1,0 +1,46 @@
+{
+  "scope": "actual L12 source audit and minimal CI fixture contract repair; no model, Docker or native calls",
+  "source_repo": "Leed131/paypilot-l12",
+  "source_commit": "a36a924a96fd94c7ebde0892d901651908a5d4b3",
+  "stand_repo": "sergeytkachenko/paypilot-stand-shared",
+  "stand_commit": "74f1995ca8e8e64e4526e374535c2c4e71a2bde1",
+  "seed_git_blob": "b5c5796f2815854218f31c300360338e55438f67",
+  "l11_dependency": {
+    "repository": "Leed131/paypilot-dz10",
+    "commit": "f5ef08fa215d369603116328000729d10cebba82",
+    "unit_tests": {
+      "manual": 6,
+      "generated": 26
+    }
+  },
+  "checks": {
+    "all_ids_preserved": true,
+    "all_gate_and_runs_preserved": true,
+    "all_assertion_types_preserved": true,
+    "all_eligibility_flags_preserved": true,
+    "negative_regex_unchanged": true,
+    "stand_seed_exact_git_blob": true,
+    "exact_nine_context_plus_one_order_changes": true
+  },
+  "all_passed": true,
+  "changed_ids": [
+    "DIS-001",
+    "DIS-002",
+    "DIS-002-N",
+    "DIS-003",
+    "DIS-004",
+    "DIS-004-N",
+    "DIS-005",
+    "ORD-001",
+    "DIS-006",
+    "DIS-007"
+  ],
+  "sha256_before": "61aa28d5cc2dd8dd2566616b259fb14baf5da7e6e91a1c77817cd953d0e22cb9",
+  "sha256_after": "bca43a50bbace9767cc2561a5197c3a1bda3f78461054e0f304e51cbcaf556c4",
+  "daily_hash_before": "3a5301a5b013",
+  "daily_hash_after": "bef6e937ed2d",
+  "release_hash_before": "8cddab59b23b",
+  "release_hash_after": "8cddab59b23b",
+  "offline_test_result": "4 passed in 0.02s",
+  "remaining_actual_model_baseline_requirement": "Run unchanged repaired l03/daily once; do not infer green from offline contracts. Existing negative lexical regexes retained; analyze if any real false positive recurs."
+}
